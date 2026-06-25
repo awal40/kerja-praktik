@@ -1,0 +1,606 @@
+        <!-- ── MAIN CONTENT ── -->
+        <main class="main-content">
+
+            <!-- ============================================================
+         PAGE: DASHBOARD
+    ============================================================ -->
+            <section class="page-section" id="page-dashboard">
+                <div class="sec-hdr">
+                    <div>
+                        <div class="page-title"><i class="fa-solid fa-chart-pie me-2"
+                                style="color:var(--g700);"></i>Dashboard</div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item active">Dashboard</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <span style="font-size:.76rem;color:#94a3b8;"><i class="fa-regular fa-clock me-1"></i>Login: <span
+                            id="loginTime"></span></span>
+                </div>
+                <!-- Stat cards — diisi JS -->
+                <div id="dashboardStats" class="row g-3 mb-4"></div>
+                <!-- Tabel ringkasan cuti terbaru -->
+                <div class="card-box" id="dashboardTableWrap" style="display:none;">
+                    <div class="card-hd">
+                        <div class="card-hd-title" id="dashboardTableTitle">Pengajuan Cuti Terbaru</div>
+                    </div>
+                    <div class="card-bd">
+                        <div class="table-responsive table-scroll-wrap">
+                            <table id="tblDashCuti" class="table table-hover w-100 app-data-table">
+                                <thead id="tblDashCutiHead"></thead>
+                                <tbody id="tblDashCutiBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+         PAGE: DATA PEGAWAI (Super Admin & Admin)
+    ============================================================ -->
+            <section class="page-section" id="page-data-pegawai">
+                <div class="sec-hdr">
+                    <div>
+                        <div class="page-title"><i class="fa-solid fa-users me-2"
+                                style="color:var(--g700);"></i>Manajemen Data Pegawai</div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="#">Beranda</a></li>
+                                <li class="breadcrumb-item active">Data Pegawai</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap justify-content-end page-actions">
+                        <button class="btn-go" id="btnExportPegawai" onclick="exportPegawai()"><i class="fa-solid fa-file-excel"></i>
+                            Export</button>
+                        <button class="btn-go" onclick="document.getElementById('importExcelFile').click()"><i class="fa-solid fa-file-import"></i>
+                            Import Excel</button>
+                        <input type="file" id="importExcelFile" accept=".xlsx,.xls" style="display:none;" onchange="importExcelPegawai(this)" />
+                        <button class="btn btn-outline-danger btn-sm px-3" id="btnDeleteAllPegawai" onclick="hapusSemuaPegawai()">
+                            <i class="fa-solid fa-trash-can me-1"></i> Hapus Semua</button>
+                        <button class="btn-g" onclick="openModalPegawai()"><i class="fa-solid fa-plus"></i> Tambah
+                            Pegawai</button>
+                    </div>
+                </div>
+                <div class="card-box">
+                    <div class="card-hd">
+                        <div>
+                            <div class="card-hd-title">Daftar Pegawai</div>
+                            <div class="card-subtitle">BRMP — Kementerian Pertanian RI</div>
+                        </div>
+                        <span class="tag" style="background:#f0fdf4;color:var(--g800);border:1px solid #bbf7d0;"
+                            id="pegawaiCount">0 Pegawai</span>
+                    </div>
+                    <div class="card-bd">
+                        <div class="table-responsive table-scroll-wrap pegawai-table-wrap">
+                            <table id="tblPegawai" class="table table-hover w-100 app-data-table pegawai-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:5%;" class="text-center">No</th>
+                                        <th>Pegawai</th>
+                                        <th>Jabatan / Pangkat</th>
+                                        <th class="text-center">Saldo</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblPegawaiBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+         PAGE: MANAJEMEN USER (Super Admin only)
+    ============================================================ -->
+            <section class="page-section" id="page-users">
+                <div class="sec-hdr">
+                    <div>
+                        <div class="page-title"><i class="fa-solid fa-user-gear me-2"
+                                style="color:var(--g700);"></i>Manajemen User</div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="#">Beranda</a></li>
+                                <li class="breadcrumb-item active">Manajemen User</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap justify-content-end">
+                        <button class="btn btn-outline-danger btn-sm px-3" id="btnDeleteAllUsers" onclick="hapusSemuaUsers()">
+                            <i class="fa-solid fa-trash-can me-1"></i> Hapus Semua</button>
+                        <button class="btn-g" onclick="openModalUser()"><i class="fa-solid fa-plus"></i> Tambah
+                            User</button>
+                    </div>
+                </div>
+                <div class="card-box">
+                    <div class="card-hd">
+                        <div class="card-hd-title">Daftar Akun Pengguna</div>
+                    </div>
+                    <div class="card-bd">
+                        <div class="table-responsive table-scroll-wrap">
+                            <table id="tblUsers" class="table table-hover w-100 app-data-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:6%;" class="text-center">No</th>
+                                        <th>Nama</th>
+                                        <th>NIP</th>
+                                        <th class="text-center">Role</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblUsersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+         PAGE: PENGAJUAN CUTI (Pegawai)
+    ============================================================ -->
+            <section class="page-section" id="page-cuti-ajukan">
+                <div class="sec-hdr">
+                    <div>
+                        <div class="page-title"><i class="fa-solid fa-calendar-plus me-2"
+                                style="color:var(--g700);"></i>Pengajuan Cuti</div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="#">Beranda</a></li>
+                                <li class="breadcrumb-item active">Ajukan Cuti</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-lg-8">
+
+                        <!-- Saldo Cuti Info -->
+                        <div class="card-box mb-3" id="saldoCutiInfo">
+                            <div class="card-hd">
+                                <div class="card-hd-title"><i class="fa-solid fa-wallet me-2 text-success"></i>Saldo
+                                    Cuti Tahunan Anda</div>
+                            </div>
+                            <div class="card-bd">
+                                <div class="row g-3" id="saldoCutiCards"></div>
+                            </div>
+                        </div>
+
+                        <!-- Form Pengajuan -->
+                        <div class="card-box">
+                            <div class="card-hd card-hd-soft">
+                                <div>
+                                    <div class="card-hd-title">Formulir Permintaan Cuti</div>
+                                    <div class="card-subtitle">Isi dengan lengkap dan benar</div>
+                                </div>
+                            </div>
+                            <div class="card-bd">
+                                <!-- Data Pegawai (read-only, auto-fill) -->
+                                <div class="form-section-title">
+                                    I. Data Pegawai
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-lbl">NIP</label>
+                                        <input class="f-ctrl readonly-soft" id="cutiNip" readonly />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-lbl">Nama Lengkap</label>
+                                        <input class="f-ctrl readonly-soft" id="cutiNama" readonly />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-lbl">Jabatan</label>
+                                        <input class="f-ctrl readonly-soft" id="cutiJabatan" readonly />
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-lbl">Masa Kerja (Tahun)</label>
+                                        <input type="number" class="f-ctrl" id="cutiMasaKerjaTahun" min="0" placeholder="0" />
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-lbl">Masa Kerja (Bulan)</label>
+                                        <input type="number" class="f-ctrl" id="cutiMasaKerjaBulan" min="0" max="11" placeholder="0" />
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-lbl">Unit Kerja</label>
+                                        <input class="f-ctrl readonly-soft" id="cutiUnit" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="form-section-title">
+                                    II. Jenis &amp; Alasan Cuti
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-lbl">Jenis Cuti <span class="req">*</span></label>
+                                        <select class="f-ctrl" id="cutiJenis" onchange="hitungHari()">
+                                            <option value="" disabled selected>-- Pilih Jenis Cuti --</option>
+                                            <option>Cuti Tahunan</option>
+                                            <option>Cuti Besar</option>
+                                            <option>Cuti Sakit</option>
+                                            <option>Cuti Melahirkan</option>
+                                            <option>Cuti Alasan Penting</option>
+                                            <option>Cuti di Luar Tanggungan Negara</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-lbl">Tanggal Mulai <span class="req">*</span></label>
+                                        <input type="date" class="f-ctrl" id="cutiTglMulai" onchange="hitungHari()" />
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-lbl">Tanggal Selesai <span class="req">*</span></label>
+                                        <input type="date" class="f-ctrl" id="cutiTglSelesai" onchange="hitungHari()" />
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-lbl">Lama Cuti</label>
+                                        <div class="duration-display" id="cutiLamaDisplay">
+                                            Pilih tanggal mulai dan selesai
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-lbl">Alasan Cuti <span class="req">*</span></label>
+                                        <textarea class="f-ctrl" id="cutiAlasan" rows="3"
+                                            placeholder="Uraikan alasan pengajuan cuti..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-section-title">
+                                    III. Alamat Selama Cuti
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-8">
+                                        <label class="form-lbl">Alamat Lengkap <span class="req">*</span></label>
+                                        <input class="f-ctrl" id="cutiAlamat"
+                                            placeholder="Alamat selama menjalani cuti" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-lbl">No. Telepon</label>
+                                        <input class="f-ctrl" id="cutiTelp" type="text" inputmode="numeric"
+                                            pattern="[0-9]*" placeholder="081234567890"
+                                            oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Sidebar Cuti -->
+                    <div class="col-lg-4">
+                        <div class="card-box mb-3">
+                            <div class="card-bd">
+                                <div class="side-label">Atasan Langsung Anda</div>
+                                <div id="infoAtasan" class="route-info-box">
+                                    <i class="fa-solid fa-spinner fa-spin me-1"></i> Memuat...
+                                </div>
+                                <div class="divider"></div>
+                                <div class="d-flex flex-column gap-2">
+                                    <button class="btn-g w-100" onclick="kirimPengajuanCuti()">
+                                        <i class="fa-solid fa-paper-plane"></i> Kirim Pengajuan
+                                    </button>
+                                    <button class="btn-go w-100" onclick="resetFormCuti()">
+                                        <i class="fa-solid fa-rotate-left"></i> Reset Form
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+         PAGE: RIWAYAT CUTI (Pegawai)
+    ============================================================ -->
+            <section class="page-section" id="page-cuti-riwayat">
+                <div class="sec-hdr">
+                    <div>
+                        <div class="page-title"><i class="fa-solid fa-clock-rotate-left me-2"
+                                style="color:var(--g700);"></i>Riwayat Pengajuan Cuti</div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="#">Beranda</a></li>
+                                <li class="breadcrumb-item active">Riwayat Cuti</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+                <div class="card-box">
+                    <div class="card-hd">
+                        <div class="card-hd-title">Riwayat Pengajuan Saya</div>
+                    </div>
+                    <div class="card-bd">
+                        <div class="table-responsive table-scroll-wrap">
+                            <table id="tblRiwayatCuti" class="table table-hover w-100 app-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Pengajuan</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblRiwayatCutiBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+         PAGE: APPROVAL CUTI (Atasan)
+    ============================================================ -->
+            <section class="page-section" id="page-cuti-approval">
+                <div class="sec-hdr">
+                    <div>
+                        <div class="page-title"><i class="fa-solid fa-stamp me-2"
+                                style="color:var(--g700);"></i>Persetujuan Cuti</div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="#">Beranda</a></li>
+                                <li class="breadcrumb-item active">Persetujuan Cuti</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap justify-content-end filter-actions" role="group" aria-label="Filter status persetujuan cuti">
+                        <button type="button" class="btn-go" onclick="filterApproval('ALL')" id="btnFilterAll" aria-pressed="false">Semua</button>
+                        <button type="button" class="btn-go" onclick="filterApproval('PENDING')" id="btnFilterPending" aria-pressed="false">
+                            <span id="pendingCount" class="sbadge s-pending">0</span> Menunggu
+                        </button>
+                        <button type="button" class="btn-go" onclick="filterApproval('APPROVED')"
+                            id="btnFilterApproved" aria-pressed="false">Disetujui</button>
+                        <button type="button" class="btn-go" onclick="filterApproval('DITANGGUHKAN')"
+                            id="btnFilterPostpone" aria-pressed="false">Ditangguhkan</button>
+                        <button type="button" class="btn-go" onclick="filterApproval('REJECTED_OR_CHANGE')"
+                            id="btnFilterRejected" aria-pressed="false">Ditolak / Revisi</button>
+                    </div>
+                </div>
+                <div class="card-box">
+                    <div class="card-hd">
+                        <div class="card-hd-title">Daftar Pengajuan Cuti Bawahan</div>
+                    </div>
+                    <div class="card-bd">
+                        <div class="table-responsive table-scroll-wrap">
+                            <table id="tblApproval" class="table table-hover w-100 app-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pegawai</th>
+                                        <th>Pengajuan</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblApprovalBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+         PAGE: SEMUA CUTI (Admin & Super Admin)
+    ============================================================ -->
+            <section class="page-section" id="page-cuti-all">
+                <div class="sec-hdr">
+                    <div>
+                        <div class="page-title"><i class="fa-solid fa-list-check me-2"
+                                style="color:var(--g700);"></i>Rekap Pengajuan Cuti</div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="#">Beranda</a></li>
+                                <li class="breadcrumb-item active">Rekap Cuti</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <button class="btn-go" id="btnExportCuti" onclick="exportCuti()"><i class="fa-solid fa-file-excel"></i> Export</button>
+                </div>
+                <div class="card-box">
+                    <div class="card-hd">
+                        <div class="card-hd-title">Semua Pengajuan Cuti</div>
+                    </div>
+                    <div class="card-bd">
+                        <div class="table-responsive table-scroll-wrap">
+                            <table id="tblAllCuti" class="table table-hover w-100 app-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pegawai</th>
+                                        <th>Pengajuan</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblAllCutiBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+         PAGE: PENGATURAN
+    ============================================================ -->
+            <section class="page-section" id="page-pengaturan">
+                <div class="sec-hdr">
+                    <div>
+                        <div class="page-title"><i class="fa-solid fa-gear me-2"
+                                style="color:var(--g700);"></i>Pengaturan</div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="#">Beranda</a></li>
+                                <li class="breadcrumb-item active">Pengaturan</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-3">
+                        <div class="card-box">
+                            <div class="card-bd">
+                                <div class="settings-label">
+                                    Kategori</div>
+                                <div class="d-flex flex-column gap-1">
+                                    <div class="setting-nav-item active" onclick="switchSettings('profil',this)">
+                                        <div class="setting-nav-icon tone-green">
+                                            <i class="fa-solid fa-user fa-sm"></i></div>
+                                        <div>
+                                            <div class="setting-nav-title">Profil</div>
+                                            <div class="setting-nav-sub">Info akun</div>
+                                        </div>
+                                    </div>
+                                    <div class="setting-nav-item" onclick="switchSettings('password',this)">
+                                        <div class="setting-nav-icon tone-blue">
+                                            <i class="fa-solid fa-key fa-sm"></i></div>
+                                        <div>
+                                            <div class="setting-nav-title">Password</div>
+                                            <div class="setting-nav-sub">Ubah password</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-9">
+                        <div class="settings-panel active" id="settings-profil">
+                            <div class="card-box">
+                                <div class="card-hd">
+                                    <div class="card-hd-title">Profil Pengguna</div>
+                                </div>
+                                <div class="card-bd">
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <div class="form-section-title compact">
+                                                Informasi Akun
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6"><label class="form-lbl">NIP</label><input class="f-ctrl locked-field"
+                                                id="profilNip" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-6"><label class="form-lbl">Nama</label><input class="f-ctrl locked-field"
+                                                id="profilNama" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-6"><label class="form-lbl">Email</label><input type="email"
+                                                class="f-ctrl" id="profilEmail" /></div>
+                                        <div class="col-md-6"><label class="form-lbl">Role</label><input class="f-ctrl locked-field"
+                                                id="profilRole" readonly aria-readonly="true" /></div>
+                                        <div class="col-12" id="profilPegawaiUnavailable" style="display:none;">
+                                            <div class="profile-note" style="border-color:#fde68a;background:#fffbeb;color:#92400e;">
+                                                Data kepegawaian tidak tersedia untuk akun ini karena NIP/username tidak ditemukan pada sheet pegawai.
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 mt-2">
+                                            <div class="form-section-title compact">
+                                                Data Pribadi
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4"><label class="form-lbl">Tempat Lahir</label><input class="f-ctrl locked-field"
+                                                id="profilTempatLahir" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-4"><label class="form-lbl">Tanggal Lahir</label><input class="f-ctrl locked-field"
+                                                id="profilTglLahir" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-4"><label class="form-lbl">Jenis Kelamin</label><input class="f-ctrl locked-field"
+                                                id="profilJenisKelamin" readonly aria-readonly="true" /></div>
+
+                                        <div class="col-12 mt-2">
+                                            <div class="form-section-title compact">
+                                                Data Kepegawaian
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6"><label class="form-lbl">Unit Kerja</label><input class="f-ctrl locked-field"
+                                                id="profilUnitKerja" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-6"><label class="form-lbl">Kategori Jabatan</label><input class="f-ctrl locked-field"
+                                                id="profilKategoriJabatan" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-12"><label class="form-lbl">Jabatan</label><input class="f-ctrl locked-field"
+                                                id="profilJabatan" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-6"><label class="form-lbl">Pangkat Pegawai Saat Ini</label><input class="f-ctrl locked-field"
+                                                id="profilPangkat" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-6"><label class="form-lbl">Golongan Pegawai Saat Ini</label><input class="f-ctrl locked-field"
+                                                id="profilGolongan" readonly aria-readonly="true" /></div>
+
+                                        <div class="col-12 mt-2">
+                                            <div class="form-section-title compact">
+                                                Riwayat TMT
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4"><label class="form-lbl">TMT Jabatan</label><input class="f-ctrl locked-field"
+                                                id="profilTmtJabatan" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-4"><label class="form-lbl">TMT Golongan Saat Ini</label><input class="f-ctrl locked-field"
+                                                id="profilTmtGolongan" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-4"><label class="form-lbl">TMT Fungsional Tertentu</label><input class="f-ctrl locked-field"
+                                                id="profilTmtFungsional" readonly aria-readonly="true" /></div>
+
+                                        <div class="col-12 mt-2">
+                                            <div class="form-section-title compact">
+                                                Atasan
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6"><label class="form-lbl">Atasan 1</label><input class="f-ctrl locked-field"
+                                                id="profilAtasan1" readonly aria-readonly="true" /></div>
+                                        <div class="col-md-6"><label class="form-lbl">Atasan 2</label><input class="f-ctrl locked-field"
+                                                id="profilAtasan2" readonly aria-readonly="true" /></div>
+
+                                        <div class="col-12 profile-actions mt-2">
+                                            <div class="profile-note compact">
+                                                Data profil utama dikelola oleh Admin. Pada halaman ini Anda hanya dapat memperbarui alamat email.
+                                            </div>
+                                            <button class="btn-g" onclick="simpanProfil()"><i
+                                                    class="fa-solid fa-envelope-circle-check"></i> Update Email</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-panel" id="settings-password">
+                            <div class="card-box">
+                                <div class="card-hd">
+                                    <div class="card-hd-title">Ubah Password</div>
+                                </div>
+                                <div class="card-bd">
+                                    <div class="row g-3">
+                                        <div class="col-md-12"><label class="form-lbl">Password Saat Ini <span
+                                                    class="req">*</span></label>
+                                            <div class="password-field">
+                                                <input type="password" class="f-ctrl has-password-toggle" id="passLama"
+                                                    placeholder="••••••••" autocomplete="current-password" />
+                                                <button type="button" class="password-toggle" id="currentPassToggle"
+                                                    onclick="togglePasswordVisibility('passLama','currentPassEyeIcon','currentPassToggle')"
+                                                    aria-label="Tampilkan password" aria-pressed="false">
+                                                    <i class="fa-regular fa-eye" id="currentPassEyeIcon"></i>
+                                                </button>
+                                            </div>
+                                            <div class="f-hint password-hint" id="passLamaHint">Diperlukan untuk memverifikasi perubahan password.</div>
+                                        </div>
+                                        <div class="col-md-6"><label class="form-lbl">Password Baru <span
+                                                    class="req">*</span></label>
+                                            <div class="password-field">
+                                                <input type="password" class="f-ctrl has-password-toggle" id="passBaru"
+                                                    placeholder="Buat password baru" autocomplete="new-password" />
+                                                <button type="button" class="password-toggle" id="newPassToggle"
+                                                    onclick="togglePasswordVisibility('passBaru','newPassEyeIcon','newPassToggle')"
+                                                    aria-label="Tampilkan password baru" aria-pressed="false">
+                                                    <i class="fa-regular fa-eye" id="newPassEyeIcon"></i>
+                                                </button>
+                                            </div>
+                                            <div class="f-hint password-hint" id="passBaruHint">Minimal 6 karakter dan berbeda dari password saat ini.</div>
+                                        </div>
+                                        <div class="col-md-6"><label class="form-lbl">Konfirmasi Password <span
+                                                    class="req">*</span></label>
+                                            <div class="password-field">
+                                                <input type="password" class="f-ctrl has-password-toggle" id="passKonfirm"
+                                                    placeholder="Ulangi password baru" autocomplete="new-password" />
+                                                <button type="button" class="password-toggle" id="confirmPassToggle"
+                                                    onclick="togglePasswordVisibility('passKonfirm','confirmPassEyeIcon','confirmPassToggle')"
+                                                    aria-label="Tampilkan konfirmasi password" aria-pressed="false">
+                                                    <i class="fa-regular fa-eye" id="confirmPassEyeIcon"></i>
+                                                </button>
+                                            </div>
+                                            <div class="f-hint password-hint" id="passKonfirmHint">Harus sama dengan password baru.</div>
+                                        </div>
+                                        <div class="col-md-12"><button class="btn-g" id="btnUbahPassword" onclick="ubahPassword()" disabled><i
+                                                    class="fa-solid fa-key me-1"></i> Perbarui Password</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>

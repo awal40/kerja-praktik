@@ -1,0 +1,300 @@
+    <!-- ================================================================
+     MODAL: TAMBAH / EDIT PEGAWAI
+================================================================ -->
+    <div class="modal fade" id="modalPegawai" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-hdr-g">
+                    <div style="font-size:.95rem;font-weight:700;" id="modalPegawaiTitle">
+                        <i class="fa-solid fa-user-plus me-2"></i>Tambah Data Pegawai
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <h6 class="fw-bold mb-1 text-success">
+                                <i class="fas fa-id-card me-2"></i>Informasi Dasar Pegawai
+                            </h6>
+                            <hr class="mt-0 mb-3 opacity-25">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">NIP <span class="req">*</span></label>
+                            <input type="text" inputmode="numeric" maxlength="18"
+                                oninput="this.value=this.value.replace(/\D/g,'').slice(0,18)" class="f-ctrl"
+                                id="mpNip" placeholder="18 digit NIP" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Nama Lengkap <span class="req">*</span></label>
+                            <input class="f-ctrl" id="mpNama" placeholder="Beserta gelar" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-lbl">Tempat Lahir</label>
+                            <input class="f-ctrl" id="mpTmptLahir" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-lbl">Tanggal Lahir</label>
+                            <input type="date" class="f-ctrl" id="mpTglLahir" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-lbl">Jenis Kelamin</label>
+                            <select class="f-ctrl" id="mpJK">
+                                <option value="">-- Belum diisi --</option>
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <h6 class="fw-bold mb-1 text-success">
+                                <i class="fas fa-briefcase me-2"></i>Jabatan &amp; Pangkat
+                            </h6>
+                            <hr class="mt-0 mb-3 opacity-25">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Kategori Jabatan <span class="req">*</span></label>
+                            <select class="f-ctrl" id="mpKatJabatan" onchange="onKatJabatanChange()">
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="Struktural">Struktural</option>
+                                <option value="Fungsional Tertentu (JFT)">Fungsional Tertentu (JFT)</option>
+                                <option value="Fungsional Umum (JFU)">Fungsional Umum (JFU)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Jabatan <span class="req">*</span></label>
+                            <select class="f-ctrl" id="mpJabDetail">
+                                <option value="">-- Pilih Kategori dulu --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Pangkat Pegawai Saat Ini <span class="req">*</span></label>
+                            <select class="f-ctrl" id="mpPangkat" onchange="onPangkatChange()">
+                                <option value="">-- Pilih Pangkat --</option>
+                                <option value="Penata TK I">Penata TK I</option>
+                                <option value="Pengatur Muda">Pengatur Muda</option>
+                                <option value="Pengatur TK I">Pengatur TK I</option>
+                                <option value="Penata">Penata</option>
+                                <option value="Penata Muda">Penata Muda</option>
+                                <option value="Penata Muda TK I">Penata Muda TK I</option>
+                                <option value="Pembina">Pembina</option>
+                                <option value="Pengatur">Pengatur</option>
+                                <option value="Pembina Utama Muda">Pembina Utama Muda</option>
+                                <option value="Juru TK I">Juru TK I</option>
+                                <option value="-">-</option>
+                                <option value="Pembina Utama Madya">Pembina Utama Madya</option>
+                                <option value="Pembina TK I">Pembina TK I</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Golongan Pegawai Saat Ini <span class="req">*</span></label>
+                            <select class="f-ctrl locked-field" id="mpGolongan" disabled aria-disabled="true">
+                                <option value="">-- Pilih Golongan --</option>
+                            </select>
+                            <div class="f-hint" id="mpGolonganHint">Golongan terisi otomatis untuk pangkat yang memiliki pasangan.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Ketua</label>
+                            <input class="f-ctrl" id="mpKetua" placeholder="mis. Ketua Kelompok" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Unit Kerja</label>
+                            <input class="f-ctrl readonly-soft" id="mpUnitKerja" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <h6 class="fw-bold mb-1 text-success">
+                                <i class="fas fa-calendar-alt me-2"></i>Detail TMT
+                            </h6>
+                            <hr class="mt-0 mb-3 opacity-25">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-lbl">TMT Fungsional Tertentu</label>
+                            <input type="date" class="f-ctrl" id="mpTmtFungsional" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-lbl">TMT Jabatan</label>
+                            <input type="date" class="f-ctrl" id="mpTmtJabatan" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-lbl">TMT Golongan Saat Ini</label>
+                            <input type="date" class="f-ctrl" id="mpTmtGolongan" />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <h6 class="fw-bold mb-1 text-success">
+                                <i class="fas fa-calendar-check me-2"></i>Saldo Cuti Tahunan
+                            </h6>
+                            <hr class="mt-0 mb-3 opacity-25">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">N1 (Sisa Tahun Lalu)</label>
+                            <input type="number" min="0" max="6" step="1" class="f-ctrl" id="mpN1" placeholder="0 - 6 hari" />
+                            <div class="f-hint">Maksimal carryover 6 hari.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">N2 (Sisa Tahun Berjalan)</label>
+                            <input type="number" min="0" max="12" step="1" class="f-ctrl" id="mpN2" placeholder="0 - 12 hari" />
+                            <div class="f-hint">Default pegawai baru: 12 hari.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <h6 class="fw-bold mb-1 text-success">
+                                <i class="fas fa-user-tie me-2"></i>Atasan
+                            </h6>
+                            <hr class="mt-0 mb-3 opacity-25">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Atasan 1 (NIP / Nama)</label>
+                            <input class="f-ctrl" id="mpAtasan1" placeholder="NIP atau nama lengkap beserta gelar" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Atasan 2 (NIP / Nama)</label>
+                            <input class="f-ctrl" id="mpAtasan2" placeholder="NIP atau nama lengkap beserta gelar" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-ftr">
+                    <button class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal"><i
+                            class="fa-solid fa-xmark me-1"></i> Batal</button>
+                    <button class="btn-g" onclick="simpanPegawai()"><i class="fa-solid fa-floppy-disk me-1"></i> Simpan
+                        Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+     MODAL: TAMBAH / EDIT USER
+================================================================ -->
+    <div class="modal fade" id="modalUser" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-hdr-g">
+                    <div style="font-size:.95rem;font-weight:700;" id="modalUserTitle">
+                        <i class="fa-solid fa-user-plus me-2"></i>Tambah User
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="hidden" id="muUserId" />
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-lbl">NIP / Username <span class="req">*</span></label><input
+                                class="f-ctrl" id="muNip" placeholder="NIP / admin_brmp" oninput="this.value=this.value.replace(/[^A-Za-z0-9._-]/g,'')" /></div>
+                        <div class="col-md-6"><label class="form-lbl">Nama <span class="req">*</span></label><input
+                                class="f-ctrl" id="muNama" placeholder="Nama lengkap" /></div>
+                        <div class="col-md-6"><label class="form-lbl">Email</label><input type="email" class="f-ctrl"
+                                id="muEmail" placeholder="email@example.com" /></div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Role <span class="req">*</span></label>
+                            <select class="f-ctrl" id="muRole">
+                                <option value="super_admin">Super Admin</option>
+                                <option value="admin">Admin</option>
+                                <option value="atasan">Atasan</option>
+                                <option value="pegawai" selected>Pegawai</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6" id="muPasswordWrap">
+                            <label class="form-lbl">Password</label>
+                            <input type="password" class="f-ctrl" id="muPassword"
+                                placeholder="Kosongkan jika tidak diubah" />
+                            <div class="f-hint">Jika kosong saat tambah baru, sistem memakai DEFAULT_USER_PASSWORD dari Script Properties.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-lbl">Status</label>
+                            <select class="f-ctrl" id="muAktif">
+                                <option value="true">Aktif</option>
+                                <option value="false">Nonaktif</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-ftr">
+                    <button class="btn btn-outline-secondary btn-sm px-3" data-bs-dismiss="modal"><i
+                            class="fa-solid fa-xmark me-1"></i> Batal</button>
+                    <button class="btn-g" onclick="simpanUser()"><i class="fa-solid fa-floppy-disk me-1"></i>
+                        Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+     MODAL: REVIEW CUTI (Atasan)
+================================================================ -->
+    <div class="modal fade" id="modalReview" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-hdr-g">
+                    <div style="font-size:.95rem;font-weight:700;">
+                        <i class="fa-solid fa-stamp me-2"></i>Review Pengajuan Cuti
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="hidden" id="reviewCutiId" />
+                    <!-- Detail pengajuan -->
+                    <div id="reviewDetail"
+                        style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:.85rem;">
+                    </div>
+                    <!-- Step indicator -->
+                    <div id="reviewStepWrap"></div>
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-lbl">Catatan / Keterangan</label>
+                            <textarea class="f-ctrl" id="reviewCatatan" rows="3"
+                                placeholder="Catatan opsional untuk pegawai..."></textarea>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div style="font-size:.83rem;font-weight:600;margin-bottom:.75rem;">Keputusan Anda:</div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button class="btn btn-success" onclick="submitReview('APPROVE')">
+                            <i class="fa-solid fa-check me-1"></i> Disetujui
+                        </button>
+                        <button class="btn btn-warning" onclick="submitReview('CHANGE')">
+                            <i class="fa-solid fa-pen me-1"></i> Perubahan
+                        </button>
+                        <button class="btn btn-secondary" onclick="submitReview('POSTPONE')">
+                            <i class="fa-solid fa-pause me-1"></i> Ditangguhkan
+                        </button>
+                        <button class="btn btn-danger" onclick="submitReview('REJECT')">
+                            <i class="fa-solid fa-xmark me-1"></i> Tidak Disetujui
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+     MODAL: DETAIL CUTI
+================================================================ -->
+    <div class="modal fade" id="modalDetailCuti" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-hdr-g">
+                    <div style="font-size:.95rem;font-weight:700;">
+                        <i class="fa-solid fa-file-lines me-2"></i>Detail Pengajuan Cuti
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="modalDetailCutiContent" style="padding:1.25rem;"></div>
+                    <div class="modal-ftr">
+                        <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+                        <button class="btn-g" id="btnGeneratePdf" onclick="generatePdfFromModal()">
+                            <i class="fa-solid fa-file-pdf me-1"></i> Generate PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
